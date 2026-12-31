@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="au.family.approvedcalls" android:versionCode="11" android:versionName="1.7.2">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="34" />
+    <!-- Needed so that callers who are in the phone's contacts are checked too. No internet permission. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- So that people added by the parent also show by name in the Phone app. -->
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <!-- Needed to be the phone's SMS app, so that texts follow the same list. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.telephony" />
+    <application android:label="Pickacall" android:icon="@mipmap/icon_calls"
+        android:allowBackup="false" android:directBootAware="true"
+        android:theme="@style/App">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".IncomingService" android:exported="true" android:directBootAware="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter><action android:name="android.telecom.CallScreeningService" /></intent-filter>
+        </service>
+        <service android:name=".OutgoingService" android:exported="true" android:directBootAware="true"
+            android:permission="android.permission.BIND_CALL_REDIRECTION_SERVICE">
+            <intent-filter><action android:name="android.telecom.CallRedirectionService" /></intent-filter>
+        </service>
+        <activity android:name=".TextsActivity" android:exported="true" android:launchMode="singleTask"
+            android:label="Texts" android:icon="@mipmap/icon_texts" android:taskAffinity="au.family.approvedcalls.texts"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".TextReceivers$Incoming" android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter><action android:name="android.provider.Telephony.SMS_DELIVER" /></intent-filter>
+        </receiver>
+        <receiver android:name=".TextReceivers$Picture" android:exported="true"
+            android:permission="android.permission.BROADCAST_WAP_PUSH">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.WAP_PUSH_DELIVER" />
+                <data android:mimeType="application/vnd.wap.mms-message" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".TextReceivers$Sent" android:exported="false" />
+        <receiver android:name=".TextReceivers$PinTextSent" android:exported="false" />
+        <receiver android:name=".TextReceivers$Fetched" android:exported="false" />
+        <receiver android:name=".TextReceivers$PhotoSent" android:exported="false" />
+        <provider android:name=".FileProvider" android:authorities="au.family.approvedcalls.files"
+            android:exported="false" android:grantUriPermissions="true" />
+        <service android:name=".TextReceivers$QuickReply" android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

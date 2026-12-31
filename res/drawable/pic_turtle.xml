@@ -1,0 +1,13 @@
+<!-- Made by design/make-graphics.py. Change design/graphics.html instead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M0,0h100v100h-100z" android:fillColor="#E9B44C" />
+    <path android:pathData="M74 58C80 40 95 42 93 54C92 62 82 65 74 65Z" android:fillColor="#7DB56A" />
+    <path android:pathData="M83.5,50a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0z" android:fillColor="#2A1D20" />
+    <path android:pathData="M86 58q3 0 5-2.500" android:strokeColor="#2A1D20" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M22 60h14v14q-7 4-13 0ZM58 60h14v14q-7 4-13 0ZM20 57L7 65L20 66Z" android:fillColor="#7DB56A" />
+    <path android:pathData="M15 62C15 24 76 24 76 62Z" android:fillColor="#35704A" />
+    <path android:pathData="M39 38h13l6 11-6 12H39l-6-12Z" android:fillColor="#5E9C62" />
+    <path android:pathData="M33 49L20 47M58 49L71 47" android:strokeColor="#5E9C62" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M15.2,59h60.6a3.2,3.2 0 0 1 3.2,3.2v0.1a3.2,3.2 0 0 1 -3.2,3.2h-60.6a3.2,3.2 0 0 1 -3.2,-3.2v-0.1a3.2,3.2 0 0 1 3.2,-3.2z" android:fillColor="#C9E0A6" />
+</vector>

@@ -1,0 +1,13 @@
+<resources>
+    <color name="icon_calls_back">#C8443F</color>
+    <color name="icon_texts_back">#2E7D6B</color>
+    <!-- The look: light. Dark is in values-night. -->
+    <color name="back">#FAF5F3</color>
+    <color name="ink">#2A1D20</color>
+    <color name="dim">#6E5A5E</color>
+    <color name="card">#FFFFFF</color>
+    <color name="main">#AD3A68</color>
+    <color name="good">#2C7A4B</color>
+    <color name="bad">#B3303A</color>
+    <color name="bad_text">#B3303A</color>
+</resources>

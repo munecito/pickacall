@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Our own contact graphics for Pickacall. The names are made up, and the numbers are from the range set aside for fiction. ?page=1 all graphics, ?page=2 in the app. -->
+<html lang="en"><head><meta charset="utf-8"><title>Contact graphics for Pickacall</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Roboto,"Segoe UI",sans-serif;background:#d9dcdf;color:#1c1f21;width:1640px;padding:28px 30px}
+h1{font-size:30px;font-weight:600;margin-bottom:4px} .sub{font-size:18px;color:#454b50;margin-bottom:20px}
+.row{display:flex;gap:26px} .cap{font-size:17px;font-weight:600;margin:0 0 8px 6px}
+.sheet{background:#FAF5F3;border-radius:26px;padding:30px 20px;display:grid;grid-template-columns:repeat(8,1fr);gap:28px 0}
+.sheet div{text-align:center;font-size:19px;font-weight:600} .sheet svg{margin:0 auto 10px}
+.ph{width:372px;height:772px;border:6px solid #15171a;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.bar{height:30px;flex:none;font-size:13px;padding:8px 20px 0;display:flex;justify-content:space-between}
+.title{font-size:32px;font-weight:600;padding:14px 20px 12px}
+.av{border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+svg{display:block;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 16px}
+.tile{background:var(--card);border-radius:26px;height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:20px;font-weight:600}
+.card{background:var(--card);border-radius:24px;padding:14px 18px;margin:0 14px 12px}
+.num{font-size:15px;color:var(--dim);margin-top:2px}
+.btn{height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;background:var(--main);color:#fff}
+</style></head><body><script>
+const D='#2A1D20',W='#FFFFFF';
+const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const e=(x,y,a,b,f,t=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${t?` transform="rotate(${t} ${x} ${y})"`:''}/>`;
+const p=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+const s=(d,f,w=2.4)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const both=x=>x+`<g transform="translate(100 0) scale(-1 1)">${x}</g>`;          // the same on both sides
+const eyes=(dx,y,r=3.6)=>both(c(50-dx,y,r,D)+c(50-dx+1.2,y-1.3,r*.32,W));
+const smile=(y,w=4.5)=>s(`M${50-2*w} ${y}q${w} ${w} ${2*w} 0q${w} ${w} ${2*w} 0`,D,2.2);
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join('');
+const G={
+Dog:['#3C67C9',e(50,53,26,26,'#E3AC6E')+e(61,47,9,10.500,'#B97A3F')+e(50,64,14,11,'#F8E8D0')+both(p('M31 31C17 27 11 46 16 62C19 71 29 69 30 58C31 48 35 42 38 33Z','#8A5A2B'))+eyes(11,48)+e(50,58.500,5.500,4,D)+smile(66,3.500)],
+Cat:['#1F7F86',both(p('M25 50L25 20Q26 17 29 19L47 34Z','#F2A541')+p('M29.500 38L29.500 26L39 34Z','#F7C6B4'))+e(50,55,28,24,'#F2A541')+s('M50 33v9M42 34.500l1.500 6.500M58 34.500l-1.500 6.500','#C9742A',3)+e(50,65,13,9,'#FBE3C2')+eyes(12,52,4)+p('M46.500 59h7L50 63Z','#D8647A')+smile(65,3)+both(s('M31 62L15 59M31 66L16 69',W,1.600))],
+Rabbit:['#C2447A',both(e(39,29,8,21,W,-8)+e(39,31,4,14,'#F4A9C0',-8))+e(50,63,25,22,W)+both(c(34,69,5,'#F9CBD9'))+eyes(10.500,59)+p('M46.500 65.500h7L50 69.500Z','#D8647A')+smile(71.500,3)],
+Koala:['#4B7F2C',both(c(24,37,15,'#A5AEBA')+c(24,38,8.500,'#F1DDE2'))+e(50,55,27,25,'#A5AEBA')+eyes(14,50)+e(50,58,7,10.500,'#3A3540')+s('M44 73q6 4 12 0',D,2.2)],
+Fox:['#2E5E63',both(p('M18 20Q19 17 22 19L42 33L20 48Z','#E8743A')+p('M23 27L34 34.500L24 41Z','#5A2C1C'))+p('M50 31C68 31 81 41 82 54C80 67 62 74 50 84C38 74 20 67 18 54C19 41 32 31 50 31Z','#E8743A')+both(p('M18 54C28 51 42 56 50 75L50 84C38 74 20 67 18 54Z','#FFF3E6'))+eyes(12,53)+e(50,80.500,5,4,D)],
+Giraffe:['#58B09C',p('M40 60H60L65 104H35Z','#F3C15B')+p('M44 78l7-2 4 6-5 6-7-3ZM56 90l6-1 2 9-7 2ZM38 92l7 1 1 8-9 2ZM57 74l3-1 1 8-3 1Z','#B5692C')+both(s('M43 27L41 15','#F3C15B',5)+c(41,13,4.500,'#7A4524')+p('M34 37C25 25 12 27 9 33C14 43 26 46 35 43Z','#F3C15B')+p('M31 37C25 31 18 31 14 34C19 39 26 41 31 40Z','#F4B9A6'))+p('M50 22C64 22 70 31 69 41C68 51 64 57 63 65H37C36 57 32 51 31 41C30 31 36 22 50 22Z','#F3C15B')+p('M46 26l8 0 2 6-6 5-6-5ZM36 30l5-2 1 6-5 3ZM64 30l-5-2-1 6 5 3Z','#B5692C')+e(50,66,18,13,'#FBE7C4')+eyes(13,46,4)+both(e(44,63,1.900,2.600,'#7A4524'))+s('M42 71q8 5 16 0',D,2.200)],
+Panda:['#8A6BD1',both(c(26,31,11,'#2B2833'))+e(50,54,29,26,W)+both(e(37.500,51,8,10,'#2B2833',28)+c(39,50,3.200,W)+c(39.500,50.500,1.800,'#2B2833'))+e(50,62,5,3.600,'#2B2833')+smile(67.500,3.200)],
+Penguin:['#5FB0D8',both(e(23,62,6.500,17,'#27304A',24))+e(50,58,27,33,'#27304A')+both(e(41,48,11,13,W))+e(50,69,19,20,W)+eyes(9,47)+p('M43 55Q50 51 57 55L50 63Z','#F5A030')+both(e(40,90,8.500,4,'#F5A030'))],
+Owl:['#6B4FA8',both(p('M27 42L26 20L45 30Z','#A9713F'))+e(50,56,28,31,'#C08A55')+e(50,70,17,16,'#F1D9B4')+s('M41 66l3 3 3-3M53 66l3 3 3-3M47 74l3 3 3-3','#A9713F',2.2)+both(e(24,60,7,17,'#A9713F',8)+c(38,44,12.500,'#FFF4DC')+c(39.500,44,6,D)+c(41.500,42,2,W))+p('M45 50h10L50 58Z','#F5A030')],
+Turtle:['#E9B44C',p('M74 58C80 40 95 42 93 54C92 62 82 65 74 65Z','#7DB56A')+c(86,50,2.500,D)+s('M86 58q3 0 5-2.500',D,1.800)+p('M22 60h14v14q-7 4-13 0ZM58 60h14v14q-7 4-13 0ZM20 57L7 65L20 66Z','#7DB56A')+p('M15 62C15 24 76 24 76 62Z','#35704A')+p('M39 38h13l6 11-6 12H39l-6-12Z','#5E9C62')+s('M33 49L20 47M58 49L71 47','#5E9C62',3)+`<rect x="12" y="59" width="67" height="6.500" rx="3.200" fill="#C9E0A6"/>`],
+Fish:['#2F6FB8',p('M66 50L86 33Q90 32 88 37Q83 50 88 63Q90 68 86 67Z','#F58A3C')+p('M36 35Q46 20 60 35ZM40 65Q48 78 58 65Z','#D96A22')+e(44,50,29,20,'#F58A3C')+p('M34 32Q41 50 34 68L43.500 70Q50 50 43.500 30Z',W)+p('M57 32.500Q62 50 57 67.500L63 65Q68 50 63 35Z',W)+c(25,46,4,D)+c(24,44.700,1.300,W)+s('M18 57q4 2 7-1',D,2)+c(13,34,3,'#A9D2F2')+c(18,25,2,'#A9D2F2')],
+Whale:['#A6DBEE',s('M36 35V25M36 25q-2-9-10-7M36 25q2-9 10-7',W,3.500)+p('M10 58C10 42 23 35 38 35C58 35 62 54 73 53C78 52 79 46 77 41C73 40 69 36 69 30C75 29 80 32 82 36C84 32 89 29 95 31C95 38 91 42 86 43C90 66 72 80 46 80C24 80 10 73 10 58Z','#2F6FA8')+p('M11.500 64C24 70 44 69 57 71Q62 74 64 76.500C58 79 52 80 46 80C28 80 15 75 11.500 64Z','#DDF0F7')+c(25,55,3.300,D)+c(24,54,1.100,W)+p('M42 64Q50 62 55 73Q45 76 42 64Z','#235684')],
+Butterfly:['#2B8A7E',both(e(30,37,20,15,'#F58CB5',38)+e(34,65,15,11.500,'#F9B24A',-38)+c(28,35,6,'#FFE3EE')+c(33,66,4,'#FFE9C4'))+e(50,53,4.500,23,D)+c(50,30,6,D)+both(s('M48 26Q45 15 38 15',D,2.2)+c(38,15,2.2,D))],
+Ladybird:['#8DBB4E',both(s('M27 45L18 39M24 58H14M28 71L19 78',D,3)+s('M45 24Q43 15 36 14',D,2.4))+e(50,33,17,14,D)+both(c(42.500,29,3.600,W)+c(43,29.500,1.700,D))+c(50,59,27,'#D8362F')+s('M50 33V86',D,3)+both(c(37,48,5,D)+c(33,63,4.500,D)+c(42,73,4.500,D))],
+Horse:['#B5561A',p('M56 14Q80 22 83 50Q85 78 84 104L66 104Z','#4A2A1C')+p('M44 104Q52 84 54 61C49 66 41 68 35 74C28 80 18 76 18 68C18 58 31 48 36 36C39 28 46 23 53 22L54 11Q62 15 64 25C76 36 78 66 78 104Z','#C98F5C')+p('M18 67C18 60 25 54 30 48C35 54 38 62 36 73C28 80 18 76 18 67Z','#F0D9BC')+p('M53 22L54 11Q62 15 63 24Q72 30 74 44Q65 36 58 35Q48 34 41 41Q43 27 53 22Z','#4A2A1C')+c(45,45,3.400,D)+c(44,43.800,1.100,W)+c(24,65,1.800,'#8A5A3C')+s('M23 73q4 0 7-3','#8A5A3C',2)],
+Daisy:['#5B8FD6',ring(12,a=>`<ellipse cx="50" cy="26" rx="7.500" ry="17" fill="#FFFFFF" transform="rotate(${a} 50 50)"/>`)+c(50,50,13,'#F6BE3B')+c(50,50,8,'#E9A422')],
+Tulip:['#F7DE9A',s('M50 52V96','#4E8C3E',5)+both(p('M49 88C34 88 25 74 24 56C38 60 48 72 49 88Z','#64A650'))+both(p('M50 60C32 60 27 44 31 20Q41 24 46 34L50 60Z','#D93D6E'))+p('M50 14Q64 30 60 46Q57 58 50 60Q43 58 40 46Q36 30 50 14Z','#F0668F')],
+Cactus:['#EE9A72',s('M50 70V32','#3E8A57',20)+s('M34 42V52Q34 58 42 58M66 36V46Q66 52 58 52','#3E8A57',9)+s('M46 32V64M54 32V64','#6DB381',2)+ring(5,a=>`<circle cx="50" cy="15" r="4.200" fill="#E0457B" transform="rotate(${a} 50 20)"/>`)+c(50,20,3.200,'#F9D25C')+p('M32 68H68L64 90H36Z','#FFF3E6')+`<rect x="29" y="65" width="42" height="8" rx="3" fill="#FFFFFF"/>`+s('M37 81l4-4 4.500 4 4.500-4 4.500 4 4.500-4 4 4','#C2447A',2.2)],
+Strawberry:['#F9CBD3',p('M50 88C32 82 20 62 23 44C26 32 40 31 50 35C60 31 74 32 77 44C80 62 68 82 50 88Z','#DB3445')+[[36,48],[50,46],[64,48],[31,58],[43,58],[57,58],[69,58],[38,68],[50,69],[62,68],[45,78],[55,78]].map(q=>e(q[0],q[1],1.600,2.600,'#FBDD7A')).join('')+p('M50 34C42 44 34 42 28 38C34 36 36 32 40 28C44 28 47 28 50 30C53 28 56 28 60 28C64 32 66 36 72 38C66 42 58 44 50 34Z','#4F9A45')+s('M50 31Q50 22 56 17','#4F9A45',4)],
+Rainbow:['#5BA6DC',['#E5484D','#F59331','#F8D448','#55B567','#7A5FC9'].map((f,i)=>s(`M${17+i*6.500} 66A${33-i*6.500} ${33-i*6.500} 0 0 1 ${83-i*6.500} 66`,f,6.700)).join('')+both(c(18,68,7.500,W)+c(28,65,10,W)+c(38,69,6.500,W)+`<rect x="14" y="67" width="28" height="8.500" rx="4.200" fill="#FFFFFF"/>`)],
+Sun:['#4A86D0',ring(12,a=>`<path d="M44.500 26L50 11L55.500 26Z" fill="#F9B233" transform="rotate(${a} 50 50)"/>`)+c(50,50,25,'#FFD34E')+both(c(36,57,4.500,'#F7A65A'))+eyes(9,47)+s('M41 56q9 9 18 0',D,2.600)],
+Moon:['#2E3566',p('M58 14C34 14 18 32 18 52C18 72 34 88 55 87C64 87 72 83 77 77C56 80 42 66 42 48C42 34 48 22 58 14Z','#FBE08A')+s('M25 54q4 4 8 0',D,2.400)+s('M33 67q4 2 7-1',D,2.200)+[[70,34,9],[80,56,5.500],[60,56,4.500]].map(([x,y,r])=>p(`M${x} ${y-r}Q${x+r*.2} ${y-r*.2} ${x+r} ${y}Q${x+r*.2} ${y+r*.2} ${x} ${y+r}Q${x-r*.2} ${y+r*.2} ${x-r} ${y}Q${x-r*.2} ${y-r*.2} ${x} ${y-r}Z`,W)).join('')],
+};
+const g=(n,z)=>`<svg width="${z}" height="${z}" viewBox="0 0 100 100" style="border-radius:50%"><rect width="100" height="100" fill="${G[n][0]}"/>${G[n][1]}</svg>`;
+const letters=(t,col,z)=>`<div class="av" style="width:${z}px;height:${z}px;font-size:${z*.38}px;background:${col}">${t}</div>`;
+const P=[['Mum','0491 570 006',z=>g('Butterfly',z)],['Uncle Ben','0491 570 156',z=>g('Fox',z)],['Nan','0491 570 157',z=>g('Giraffe',z)],['Grandad','0491 570 158',z=>letters('G','#1F7F86',z)],['Aunt Jo','0491 570 159',z=>g('Cat',z)],['Mia','0491 570 110',z=>g('Rainbow',z)]];
+const T={l:{bg:'#FAF5F3',ink:'#2A1D20',dim:'#6E5A5E',card:'#FFFFFF',main:'#AD3A68'},d:{bg:'#171415',ink:'#F2EBEC',dim:'#B0A3A6',card:'#2A2527',main:'#B8447A'}};
+const phone=(cap,t,h)=>`<div><div class="cap">${cap}</div><div class="ph" style="${Object.entries(T[t]).map(([a,b])=>`--${a}:${b}`).join(';')}"><div class="bar"><span>4:12</span><span>84%</span></div>${h}</div></div>`;
+const list=`<div class="title">Texts</div><div class="grid">${P.map(q=>`<div class="tile">${q[2](100)}${q[0]}</div>`).join('')}</div>`;
+const people=`<div class="title" style="font-size:27px">Pickacall</div><div class="card"><div style="font-size:19px;font-weight:600;margin-bottom:4px">Approved people</div>${P.map(q=>`<div style="display:flex;align-items:center;gap:14px;padding:9px 0">${q[2](46)}<div><div style="font-size:18px;font-weight:600">${q[0]}</div><div class="num">${q[1]}</div></div></div>`).join('')}<div class="btn" style="margin-top:8px">Add a person</div></div>`;
+const pick=`<div style="display:flex;flex-direction:column;align-items:center;padding:16px 0 14px">${g('Butterfly',100)}<div style="font-size:24px;font-weight:600;margin-top:10px">Mum</div><div class="num">0491 570 006</div></div><div class="card"><div class="btn">Choose a photo</div><div style="font-size:18px;font-weight:600;margin:16px 0 12px">Or a picture</div><div style="display:grid;grid-template-columns:repeat(4,64px);gap:12px 15px">${letters('M','#C2447A',64)}${Object.keys(G).slice(0,19).map(n=>`<div style="border-radius:50%;${n=='Butterfly'?'box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--main)':''}">${g(n,64)}</div>`).join('')}</div></div>`;
+const page=new URLSearchParams(location.search).get('page')||'1';
+document.body.innerHTML=page=='1'
+?`<h1>Contact graphics</h1><div class="sub">${Object.keys(G).length} pictures, drawn by us, nothing downloaded.</div><div class="sheet">${Object.keys(G).map(n=>`<div>${g(n,160)}${n}</div>`).join('')}</div>`
+:`<h1>Pickacall</h1><div class="sub">Drawings of the app, not screenshots. The names and numbers are made up.</div><div class="row">${phone('Texts: for the child','l',list)}${phone('Texts in dark mode','d',list)}${phone('Pickacall: for the parent','l',people)}${phone('Choosing a picture','l',pick)}</div>`;
+</script></body></html>

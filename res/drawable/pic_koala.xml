@@ -1,0 +1,20 @@
+<!-- Made by design/make-graphics.py. Change design/graphics.html instead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M0,0h100v100h-100z" android:fillColor="#4B7F2C" />
+    <path android:pathData="M9,37a15,15 0 1,0 30,0a15,15 0 1,0 -30,0z" android:fillColor="#A5AEBA" />
+    <path android:pathData="M15.5,38a8.5,8.5 0 1,0 17,0a8.5,8.5 0 1,0 -17,0z" android:fillColor="#F1DDE2" />
+    <group android:scaleX="-1" android:pivotX="50">
+        <path android:pathData="M9,37a15,15 0 1,0 30,0a15,15 0 1,0 -30,0z" android:fillColor="#A5AEBA" />
+        <path android:pathData="M15.5,38a8.5,8.5 0 1,0 17,0a8.5,8.5 0 1,0 -17,0z" android:fillColor="#F1DDE2" />
+    </group>
+    <path android:pathData="M23,55a27,25 0 1,0 54,0a27,25 0 1,0 -54,0z" android:fillColor="#A5AEBA" />
+    <path android:pathData="M32.4,50a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0z" android:fillColor="#2A1D20" />
+    <path android:pathData="M36.048,48.7a1.152,1.152 0 1,0 2.304,0a1.152,1.152 0 1,0 -2.304,0z" android:fillColor="#FFFFFF" />
+    <group android:scaleX="-1" android:pivotX="50">
+        <path android:pathData="M32.4,50a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0z" android:fillColor="#2A1D20" />
+        <path android:pathData="M36.048,48.7a1.152,1.152 0 1,0 2.304,0a1.152,1.152 0 1,0 -2.304,0z" android:fillColor="#FFFFFF" />
+    </group>
+    <path android:pathData="M43,58a7,10.5 0 1,0 14,0a7,10.5 0 1,0 -14,0z" android:fillColor="#3A3540" />
+    <path android:pathData="M44 73q6 4 12 0" android:strokeColor="#2A1D20" android:strokeWidth="2.2" android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

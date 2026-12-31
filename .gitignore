@@ -1,0 +1,10 @@
+# Google's build files (see README.md) and anything made by build.ps1
+/sdk/
+/build/
+*.apk
+*.idsig
+# Signing key: never store it here
+*.p12
+*.jks
+*.keystore
+password.txt

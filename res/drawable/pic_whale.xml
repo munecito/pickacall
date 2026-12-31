@@ -1,0 +1,11 @@
+<!-- Made by design/make-graphics.py. Change design/graphics.html instead. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M0,0h100v100h-100z" android:fillColor="#A6DBEE" />
+    <path android:pathData="M36 35V25M36 25q-2-9-10-7M36 25q2-9 10-7" android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M10 58C10 42 23 35 38 35C58 35 62 54 73 53C78 52 79 46 77 41C73 40 69 36 69 30C75 29 80 32 82 36C84 32 89 29 95 31C95 38 91 42 86 43C90 66 72 80 46 80C24 80 10 73 10 58Z" android:fillColor="#2F6FA8" />
+    <path android:pathData="M11.500 64C24 70 44 69 57 71Q62 74 64 76.500C58 79 52 80 46 80C28 80 15 75 11.500 64Z" android:fillColor="#DDF0F7" />
+    <path android:pathData="M21.7,55a3.3,3.3 0 1,0 6.6,0a3.3,3.3 0 1,0 -6.6,0z" android:fillColor="#2A1D20" />
+    <path android:pathData="M22.9,54a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0z" android:fillColor="#FFFFFF" />
+    <path android:pathData="M42 64Q50 62 55 73Q45 76 42 64Z" android:fillColor="#235684" />
+</vector>
