@@ -119,7 +119,7 @@ You need Windows, PowerShell 7 and a JDK (only version 11 was tried).
    `aapt2.exe` must end up directly in `sdk\build-tools`, and `android.jar` directly in `sdk\platform`.
 2. Run `.\build.ps1 -Jdk 'C:\path\to\your\jdk\bin'`. It tests, builds and signs `Pickacall.apk`.
 
-The first build makes a signing key in `pickacall-key` in your user folder. Keep it private and keep a copy. Without it you cannot update the app without removing it first, which erases the list.
+The first build makes a signing key in `pickacall-key` in your user folder. Keep it private and keep a copy. Without it you cannot update the app without removing it first, which erases the list. The downloaded `Pickacall.apk` is signed with our key, not yours, so switching from the download to your own build, or back, also means removing the app first.
 
 ## Lock it (optional)
 
