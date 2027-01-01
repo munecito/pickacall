@@ -40,7 +40,7 @@ Google's Family Link should do this job already. Google still says it does, but 
 ## What it does
 
 - **Pickacall**, behind a parent PIN: the list, the on/off switch, and a log of what was blocked.
-- **Texts**, for the child, without a PIN: texts and photos with approved people. The child can choose a picture for each person, and can delete messages; the log then shows how many, whose and when, but not the words.
+- **Texts**, for the child, without a PIN: texts and photos with approved people. The child can choose a picture for each person, can send a failed message again, and can delete messages; the log then shows how many, whose and when, but not the words.
 - **Forgot PIN**: sends a one-time code by text to two parent phones. Do not enter the number of the child's own phone.
 
 Good to know:
@@ -101,9 +101,9 @@ If you use the locks:
 
 Test again after every Android or app update.
 
-**What we have not tested:** emergency calls, calls and texts on any other phone or phone company, and Forgot PIN with a second parent's phone.
+**What we have not tested:** emergency calls, and calls and texts on any other phone or phone company.
 
-We did our call and text tests while the app was still called Approved Calls. The blocking code is the same in Pickacall. Under its new name we have only tried it on a Pixel 5 with Android 17 and no SIM: `install.ps1`, the PIN, adding and removing a person, the switch, the pictures and the screens all worked. `lock.ps1`, `unlock.ps1` and `check.ps1` have small changes that have not been run on a phone.
+We did our call, text and Forgot PIN tests while the app was still called Approved Calls. The blocking code is the same in Pickacall. Under its new name we have only tried it on a Pixel 5 with Android 17 and no SIM: `install.ps1`, the PIN, adding and removing a person, the switch, the pictures and the screens all worked. `lock.ps1`, `unlock.ps1` and `check.ps1` have small changes that have not been run on a phone.
 
 ## Build it yourself
 

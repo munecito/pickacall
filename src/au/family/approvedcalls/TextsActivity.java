@@ -314,7 +314,7 @@ public class TextsActivity extends Activity {
             if (!words.isEmpty() || m.photo == null) bubble(words, mine, m);
             boolean failed = m.type == Sms.MESSAGE_TYPE_FAILED;
             boolean waiting = m.type == Sms.MESSAGE_TYPE_OUTBOX || m.type == Sms.MESSAGE_TYPE_QUEUED;
-            line(DateUtils.formatDateTime(this, m.date, DateUtils.FORMAT_SHOW_TIME) + (failed ? "  Not sent" : waiting ? "  Sending..." : ""),
+            line(DateUtils.formatDateTime(this, m.date, DateUtils.FORMAT_SHOW_TIME) + (failed ? "  Not sent. Hold it to send again." : waiting ? "  Sending..." : ""),
                     failed ? ui.badText : ui.dim, mine ? Gravity.END : Gravity.START, 3);
         }
         Texts.markRead(this, open);
@@ -322,15 +322,34 @@ public class TextsActivity extends Activity {
         scroll.post(() -> { if (stay) scroll.scrollTo(0, at); else scroll.fullScroll(View.FOCUS_DOWN); });
     }
 
-    /** Holding a message: copy its words, or delete it. No PIN, but the parent's log shows that one was deleted. */
+    /** Holding a message: send it again if it was not sent, copy its words, or delete it.
+     *  No PIN, but the parent's log shows that one was deleted. */
     private boolean hold(Texts.Message m) {
         String words = m.body == null ? "" : m.body;
-        if (words.isEmpty()) { askDelete(m); return true; }
-        new AlertDialog.Builder(this).setItems(new String[] {"Copy the words", "Delete"}, (d, which) -> {
-            if (which == 0) getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Text", words));
-            else askDelete(m);
+        List<String> choices = new ArrayList<>();
+        if (m.type == Sms.MESSAGE_TYPE_FAILED) choices.add("Send again");
+        if (!words.isEmpty()) choices.add("Copy the words");
+        if (choices.isEmpty()) { askDelete(m); return true; }
+        choices.add("Delete");
+        new AlertDialog.Builder(this).setItems(choices.toArray(new String[0]), (d, which) -> {
+            String choice = choices.get(which);
+            if (choice.equals("Send again")) sendAgain(m);
+            else if (choice.equals("Delete")) askDelete(m);
+            else getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Text", words));
         }).show();
         return true;
+    }
+
+    private void sendAgain(Texts.Message m) {
+        String to = open;
+        if (to == null) return;
+        new Thread(() -> {
+            String problem = m.picture ? Pictures.sendAgain(getApplicationContext(), to, m)
+                    : Texts.sendAgain(getApplicationContext(), to, m);
+            runOnUiThread(() -> {
+                if (problem != null) Toast.makeText(this, problem, Toast.LENGTH_LONG).show();
+            });
+        }).start();
     }
 
     private void askDelete(Texts.Message m) {
@@ -390,7 +409,7 @@ public class TextsActivity extends Activity {
         v.setAdjustViewBounds(true);
         v.setBackground(ui.round(ui.card, 24));
         v.setClipToOutline(true); // round corners
-        v.setContentDescription("Photo. Tap to make it bigger, hold to delete it.");
+        v.setContentDescription("Photo. Tap to make it bigger, hold for choices.");
         int width = getResources().getDisplayMetrics().widthPixels * 3 / 5;
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(width, LayoutParams.WRAP_CONTENT);
         p.gravity = mine ? Gravity.END : Gravity.START;

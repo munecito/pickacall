@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="au.family.approvedcalls" android:versionCode="11" android:versionName="1.7.2">
+    package="au.family.approvedcalls" android:versionCode="12" android:versionName="1.7.3">
     <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="34" />
     <!-- Needed so that callers who are in the phone's contacts are checked too. No internet permission. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />

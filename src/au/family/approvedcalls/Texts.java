@@ -111,19 +111,44 @@ final class Texts {
             v.put(Sms.SEEN, 1);
             v.put(Sms.TYPE, Sms.MESSAGE_TYPE_OUTBOX);
             row = c.getContentResolver().insert(Sms.CONTENT_URI, v);
-            SmsManager sms = c.getSystemService(SmsManager.class);
-            ArrayList<String> parts = sms.divideMessage(body);
-            ArrayList<PendingIntent> sent = new ArrayList<>();
-            for (int i = 0; i < parts.size(); i++) {
-                Intent done = new Intent(c, TextReceivers.Sent.class).setData(row);
-                sent.add(PendingIntent.getBroadcast(c, i, done, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
-            }
-            sms.sendMultipartTextMessage(address, null, parts, sent, null);
+            hand(c, address, body, row);
             return null;
         } catch (Exception e) {
             if (row != null) setType(c, row, Sms.MESSAGE_TYPE_FAILED);
             return "The text was not sent: " + e.getMessage();
         }
+    }
+
+    /** Tries a text marked "Not sent" again, in its own row. Returns null, or the reason it was not sent. */
+    static String sendAgain(Context c, String address, Message m) {
+        Uri row = ContentUris.withAppendedId(Sms.CONTENT_URI, m.id);
+        try {
+            if (!maySend(c, address)) {
+                new Store(c).log("Blocked text to " + address);
+                return "This number is not on the approved list. Ask your parent.";
+            }
+            ContentValues v = new ContentValues();
+            v.put(Sms.TYPE, Sms.MESSAGE_TYPE_OUTBOX);
+            v.put(Sms.DATE, System.currentTimeMillis());
+            // Only a row still marked failed is taken, so two taps cannot send it twice.
+            if (c.getContentResolver().update(row, v, Sms.TYPE + "=" + Sms.MESSAGE_TYPE_FAILED, null) == 0) return null;
+            hand(c, address, m.body, row);
+            return null;
+        } catch (Exception e) {
+            setType(c, row, Sms.MESSAGE_TYPE_FAILED);
+            return "The text was not sent: " + e.getMessage();
+        }
+    }
+
+    private static void hand(Context c, String address, String body, Uri row) {
+        SmsManager sms = c.getSystemService(SmsManager.class);
+        ArrayList<String> parts = sms.divideMessage(body);
+        ArrayList<PendingIntent> sent = new ArrayList<>();
+        for (int i = 0; i < parts.size(); i++) {
+            Intent done = new Intent(c, TextReceivers.Sent.class).setData(row);
+            sent.add(PendingIntent.getBroadcast(c, i, done, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+        }
+        sms.sendMultipartTextMessage(address, null, parts, sent, null);
     }
 
     static void sendResult(Context c, Uri row, boolean ok) {

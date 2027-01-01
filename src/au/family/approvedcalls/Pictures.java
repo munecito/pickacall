@@ -165,17 +165,41 @@ final class Pictures {
             File kept = new File(photoDir(c), UUID.randomUUID() + ".img");
             Files.write(kept.toPath(), jpeg);
             row = save(c, key, text, kept.getName(), Sms.MESSAGE_TYPE_OUTBOX);
-            String name = "out-" + UUID.randomUUID();
-            Files.write(FileProvider.file(c, FileProvider.uri(name)).toPath(),
-                    MmsPdu.send(PhoneNumbers.international(key), "T" + Long.toHexString(System.nanoTime()), jpeg, text));
-            Intent done = new Intent(c, TextReceivers.PhotoSent.class).setData(FileProvider.uri(name)).putExtra("row", row);
-            sms.sendMultimediaMessage(c, FileProvider.uri(name), null, null,
-                    PendingIntent.getBroadcast(c, 0, done, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_ONE_SHOT));
+            hand(c, sms, key, jpeg, text, row);
             return null;
         } catch (Exception e) {
             if (row >= 0) setType(c, row, Sms.MESSAGE_TYPE_FAILED);
             return "The photo was not sent: " + e.getMessage();
         }
+    }
+
+    /** Tries a photo marked "Not sent" again, in its own row. Runs off the main thread. */
+    static String sendAgain(Context c, String key, Texts.Message m) {
+        try {
+            if (!Texts.maySend(c, key)) return "This number is not on the approved list. Ask your parent.";
+            byte[] jpeg = Files.readAllBytes(new File(photoDir(c), m.photo).toPath());
+            ContentValues v = new ContentValues();
+            v.put("type", Sms.MESSAGE_TYPE_OUTBOX);
+            v.put("date", System.currentTimeMillis());
+            // Only a row still marked failed is taken, so two taps cannot send it twice.
+            if (db(c).update("picture", v, "_id=? AND type=?",
+                    new String[] {String.valueOf(m.id), String.valueOf(Sms.MESSAGE_TYPE_FAILED)}) == 0) return null;
+            c.getContentResolver().notifyChange(CHANGED, null);
+            hand(c, sms(c, -1), key, jpeg, m.body, m.id);
+            return null;
+        } catch (Exception e) {
+            setType(c, m.id, Sms.MESSAGE_TYPE_FAILED);
+            return "The photo was not sent: " + e.getMessage();
+        }
+    }
+
+    private static void hand(Context c, SmsManager sms, String key, byte[] jpeg, String text, long row) throws IOException {
+        String name = "out-" + UUID.randomUUID();
+        Files.write(FileProvider.file(c, FileProvider.uri(name)).toPath(),
+                MmsPdu.send(PhoneNumbers.international(key), "T" + Long.toHexString(System.nanoTime()), jpeg, text));
+        Intent done = new Intent(c, TextReceivers.PhotoSent.class).setData(FileProvider.uri(name)).putExtra("row", row);
+        sms.sendMultimediaMessage(c, FileProvider.uri(name), null, null,
+                PendingIntent.getBroadcast(c, 0, done, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_ONE_SHOT));
     }
 
     static void sendResult(Context c, Uri file, long row, int code) {
