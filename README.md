@@ -11,7 +11,7 @@ No internet permission, no ads, no accounts.
 ## Read this before you trust it
 
 - **Emergency calls have NOT been tested.** The code always allows 000, 112, 106 and 911, and any other number Android says is an emergency number. After an emergency call, everyone can ring or text in for an hour. None of this has been tried for real. Never ring an emergency number to test it. Make sure the child has another way to get help.
-- **Calls and texts have only been tested on one phone:** a Samsung Galaxy S10e (SM-G970F) with LineageOS 24.0 (Android 17), on one Australian network.
+- **Calls and texts have only been tested on two phones, on one Australian network:** a Samsung Galaxy S10e (SM-G970F) with LineageOS 24.0 (Android 17), and a Google Pixel 5 with iodéOS 8. The locks have only been tested on the S10e.
 - **It is made for Australian numbers.** See "Other countries" below.
 - **If something goes wrong, it lets the call or text through.** This is on purpose. The log shows it.
 - **It does not cover other apps.** Calls and messages inside WhatsApp, games and so on must be handled another way, for example with Family Link.
@@ -101,9 +101,9 @@ If you use the locks:
 
 Test again after every Android or app update.
 
-**What we have not tested:** emergency calls, and calls and texts on any other phone or phone company.
+**What we have not tested:** emergency calls, calls and texts on any other phone or phone company, and the locks on any phone but the S10e.
 
-We did our call, text and Forgot PIN tests while the app was still called Approved Calls. The blocking code is the same in Pickacall. Under its new name we have only tried it on a Pixel 5 with Android 17 and no SIM: `install.ps1`, the PIN, adding and removing a person, the switch, the pictures and the screens all worked. `lock.ps1`, `unlock.ps1` and `check.ps1` have small changes that have not been run on a phone.
+We did our call, text and Forgot PIN tests while the app was still called Approved Calls. The blocking code is the same in Pickacall. The public 1.7.3 files were also tried on a Pixel 5 running iodéOS 8 (based on LineageOS; Android 17, microG), after changing `$model` in `common.ps1`: `install.ps1` worked, and texts, photos and calls worked both ways with a number on the list and were blocked without it. "Send again" and Forgot PIN were not tried there; they were tried on the S10e, as was everything else. `lock.ps1`, `unlock.ps1` and `check.ps1` have small changes that have not been run on a phone.
 
 ## Build it yourself
 
